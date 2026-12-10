@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For n=1 the divisor set is {1} and the sum is F₁=1. The target only uses this sequence at positive indices.",
+      "clause": "fibonacci-divisor-sum",
+      "conclusion": "The natural number oeisA130095Term n is the sum specified by Bala’s formula at every positive index in the entry.",
+      "definitions": "Nat.fib starts with zero and one and obeys the displayed Fibonacci recurrence. Its argument is the full odd index 2d−1.",
+      "dependencies": "The frozen definition uses Mathlib’s Nat.divisors and Nat.fib. No auxiliary input sequence enters the target.",
+      "hypotheses": "The first component of OEIS OFFSET 1,2 sets the initial index to 1. For n positive, n.divisors gives its positive divisors.",
+      "nonvacuity": "Each positive n is itself a divisor, and 1 is also in the divisor set, so the sums at the source indices contain terms.",
+      "quantifiers": "The sequence rule applies at every positive integer n and sums over every positive divisor d of that n.",
+      "scope_and_credit": "The divisor sum is credited to Peter Bala in the OEIS FORMULA section, dated 26 March 2015.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first permitted quotient is a(2)/a(1), with a(1)=1. Natural subtraction agrees with the predecessor at every permitted index.",
+      "clause": "real-ratio-and-index-boundary",
+      "conclusion": "The real quotient in the target has precisely the current term over the preceding term specified in the COMMENTS.",
+      "definitions": "The numerator is a(n) and the denominator is a(n−1). Both natural values are cast to real numbers before division.",
+      "dependencies": "Positivity follows from the divisor sum definition and F₁=1. Real casts give the quotient used inside the absolute value.",
+      "hypotheses": "For n≥2 the divisor 1 of n−1 contributes F₁=1 and all other summands are nonnegative, which ensures a positive denominator.",
+      "nonvacuity": "There are natural indices at and above each admissible N, and the divisor sum implies a(n−1)≥1 at every such index.",
+      "quantifiers": "Every index n at or above the natural threshold N is included, with N at least 2 so that n−1 is positive.",
+      "scope_and_credit": "This index convention follows from the OEIS offset and the consecutive ratio in the unsigned conjecture comment.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Any eventual threshold can be raised to at least 2 without changing convergence. The inequality applies at n=N as well.",
+      "clause": "epsilon-limit",
+      "conclusion": "The absolute difference between a(n)/a(n−1) and the squared golden ratio is strictly less than ε at every eventual index.",
+      "definitions": "Absolute value is on real numbers, and the limit constant is the square of the entire positive golden ratio (1+√5)/2.",
+      "dependencies": "The proposition depends on the stated divisor-sum sequence and Mathlib’s real arithmetic, absolute value and square root.",
+      "hypotheses": "The tolerance is strictly positive. The lower bound on N places all tested indices within the domain of the source ratio.",
+      "nonvacuity": "Positive real tolerances exist, and every selected natural threshold has an unbounded tail of admissible indices.",
+      "quantifiers": "For each real ε>0 the proposition requires a natural N≥2, then asserts the inequality for every natural n with n≥N.",
+      "scope_and_credit": "The source contains one unsigned limit conjecture. The pinned TrureTuring result proves that same positive proposition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cedeba8b15f62a0986c4d5523318b4b9eab232881ecc4b3e6027b64131ca1c8a",
+  "repository": "lean4human/L4H-20261210-094608-A876-oeis-a130095-ratio-limit",
+  "reviewer_operation": "site-review-RB4CkZsndkJuZxutHS_JgDwGypb3y8U0xYnfsXLU1UI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The snapshot’s OFFSET fixes the starting index, Bala’s first FORMULA line defines every term there, and COMMENTS states the full limit in one sentence. The frozen manuscript and Lean cover the sum, valid real ratios and the complete eventual epsilon condition. The additional generating function identities and prime congruence in FORMULA are assertions in the entry. The conjecture has no independent subquestion.",
+  "source_digest": "a25ea91939123b44f9defe75e5601345249f37562f04b99669f91d302bce130a",
+  "target_id": "proposition"
+}

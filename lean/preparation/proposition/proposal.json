@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $(F_j)_{j\\ge 0}$ be the Fibonacci numbers with $F_0=0$, $F_1=1$, $F_{j+2}=F_{j+1}+F_j$. For each positive integer $n$, define $a(n)=\\sum_{d\\mid n,\\ d>0} F_{2d-1}$.",
+      "id": "fibonacci-divisor-sum",
+      "lean_fragment": "def oeisA130095Term (n : ℕ) : ℕ :=\n  ∑ d ∈ n.divisors, Nat.fib (2 * d - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The divisor sum runs over every positive divisor of $n$, including $n$. The ratio is taken in $\\mathbb{R}$ for $n\\ge 2$. Its denominator is positive because the divisor $1$ contributes $F_1=1$.",
+      "id": "real-ratio-and-index-boundary",
+      "lean_fragment": "    ∃ N : ℕ, 2 ≤ N ∧ ∀ n : ℕ, N ≤ n →\n      |(oeisA130095Term n : ℝ) / (oeisA130095Term (n - 1) : ℝ) -",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture is that $a(n)/a(n-1)$ converges to the square of the golden ratio as $n\\to\\infty$. In epsilon form this is\n\n$$\n\\forall \\varepsilon>0\\ \\exists N\\in\\mathbb{N},\\quad N\\ge 2\\ \\land\\ \\forall n\\in\\mathbb{N},\\ n\\ge N\\ \\Longrightarrow\\ \\left|\\frac{a(n)}{a(n-1)}-\\left(\\frac{1+\\sqrt{5}}{2}\\right)^2\\right|<\\varepsilon.\n$$",
+      "id": "epsilon-limit",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ ε : ℝ, 0 < ε →\n    ∃ N : ℕ, 2 ≤ N ∧ ∀ n : ℕ, N ≤ n →\n      |(oeisA130095Term n : ℝ) / (oeisA130095Term (n - 1) : ℝ) -\n        ((1 + Real.sqrt 5) / 2) ^ 2| < ε",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-944f7b678e580e2a064db2410412744a36d59c1c",
+  "reading": {
+    "en": {
+      "contribution": "The target states the complete conjecture as a real epsilon inequality holding at every sufficiently large natural index.",
+      "credit": "OEIS credits Gary W. Adamson for the entry dated 6 May 2007 and Peter Bala for the divisor formula dated 26 March 2015. The conjecture comment is unsigned and undated. TrureTuring supplies the matching formal proof.",
+      "motivation": "The OEIS conjecture asks whether taking the divisor sum of odd-indexed Fibonacci numbers preserves the successive-term ratio limit of the odd-indexed Fibonacci subsequence.",
+      "statement": "Let $(F_j)_{j\\ge 0}$ be the Fibonacci numbers with $F_0=0$, $F_1=1$, $F_{j+2}=F_{j+1}+F_j$. For each positive integer $n$, define $a(n)=\\sum_{d\\mid n,\\ d>0} F_{2d-1}$. The conjecture is that $a(n)/a(n-1)$ converges to the square of the golden ratio as $n\\to\\infty$. In epsilon form this is\n\n$$\n\\forall \\varepsilon>0\\ \\exists N\\in\\mathbb{N},\\quad N\\ge 2\\ \\land\\ \\forall n\\in\\mathbb{N},\\ n\\ge N\\ \\Longrightarrow\\ \\left|\\frac{a(n)}{a(n-1)}-\\left(\\frac{1+\\sqrt{5}}{2}\\right)^2\\right|<\\varepsilon.\n$$",
+      "title": "OEIS A130095 successive-term ratio conjecture"
+    },
+    "zh": {
+      "contribution": "冻结目标把完整猜想表述为实数误差不等式，覆盖每个充分大的自然数下标。",
+      "credit": "OEIS 条目署名 Gary W. Adamson，日期为 2007 年 5 月 6 日。约数和公式署名 Peter Bala，日期为 2015 年 3 月 26 日。猜想评论无单独署名和日期。TrureTuring 提供了对应的形式化证明。",
+      "motivation": "这条 OEIS 猜想考察按正约数对奇数下标斐波那契数求和后，相邻项比值是否保持奇数下标斐波那契子列的极限。",
+      "statement": "设 $(F_j)_{j\\ge 0}$ 为斐波那契数列，其中 $F_0=0$、$F_1=1$，且 $F_{j+2}=F_{j+1}+F_j$。对每个正整数 $n$，定义 $a(n)=\\sum_{d\\mid n,\\ d>0} F_{2d-1}$。猜想断言，当 $n\\to\\infty$ 时，$a(n)/a(n-1)$ 收敛到黄金比的平方。用 $\\varepsilon$ 写出即为\n\n$$\n\\forall \\varepsilon>0\\ \\exists N\\in\\mathbb{N},\\quad N\\ge 2\\ \\land\\ \\forall n\\in\\mathbb{N},\\ n\\ge N\\ \\Longrightarrow\\ \\left|\\frac{a(n)}{a(n-1)}-\\left(\\frac{1+\\sqrt{5}}{2}\\right)^2\\right|<\\varepsilon.\n$$",
+      "title": "OEIS A130095 相邻项比值极限猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-094608-A876-oeis-a130095-ratio-limit",
+  "review_scope": {
+    "boundary_cases": "The sequence starts at one and the quotient starts at two. The divisor 1 ensures the preceding term is positive.",
+    "correspondence": {
+      "conclusion": "For all natural n at or above the chosen threshold, the real absolute error from the squared golden ratio is strictly below the tolerance.",
+      "correspondence": "README states the same full limit. Target.lean expands convergence using the same natural indices, divisor set, real quotient and strict epsilon bound.",
+      "definitions": "The positive-index sequence is the sum of Nat.fib (2*d−1) over positive divisors, as stated in Bala’s formula.",
+      "hypotheses": "For each positive real tolerance the target chooses a natural threshold at least two. Those index bounds keep both terms within the sequence domain.",
+      "reviewer": "site-review-RB4CkZsndkJuZxutHS_JgDwGypb3y8U0xYnfsXLU1UI",
+      "scope": "The audited proposition is the single A130095 successive-term ratio conjecture in COMMENTS, with its sequence supplied by OFFSET and FORMULA.",
+      "source_statement": "OEIS A130095 COMMENTS asks whether the ratio a(n)/a(n−1) tends to the square of the golden ratio."
+    },
+    "dependencies": "The frozen target uses Mathlib’s Fibonacci, divisor and real number definitions. The proof is the separate fixed TrureTuring declaration.",
+    "domains": "The divisor sum and the indices n and N are natural. The ratio, its absolute error and ε are real.",
+    "nonvacuity": "Every natural tail starting at N≥2 is unbounded. Both sequence terms are positive on that tail.",
+    "preparer": "site-publication-944f7b678e580e2a064db2410412744a36d59c1c",
+    "reviewer": "site-review-RB4CkZsndkJuZxutHS_JgDwGypb3y8U0xYnfsXLU1UI",
+    "source_sha256": "a25ea91939123b44f9defe75e5601345249f37562f04b99669f91d302bce130a",
+    "target_digest": "67538e83d12fef0b5779f90e29b3e2d60fadfe43167d670d9726b23382be57e7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gary W. Adamson"
+    ],
+    "locator": "OEIS A130095, COMMENTS, “Conjecture: a(n)/a(n-1) tends to phi^2.” FORMULA, first line of Peter Bala’s contribution, “a(n) = sum {d | n} Fibonacci(2*d - 1).” OFFSET, 1,2.",
+    "path": "README.md",
+    "prior_credit": "OEIS credits Gary W. Adamson for the entry and Peter Bala for the divisor-sum formula. The conjecture appears in an unsigned comment. TrureTuring proves the full conjecture in D5.S3.Arith.Divisors.OeisA130095RatioLimit.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "944f7b678e580e2a064db2410412744a36d59c1c",
+    "sha256": "a25ea91939123b44f9defe75e5601345249f37562f04b99669f91d302bce130a"
+  },
+  "source_digest": "a25ea91939123b44f9defe75e5601345249f37562f04b99669f91d302bce130a",
+  "sources": {
+    "README.md": {
+      "sha256": "a25ea91939123b44f9defe75e5601345249f37562f04b99669f91d302bce130a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- The divisor sum defining OEIS A130095 at positive indices. -/\ndef oeisA130095Term (n : ℕ) : ℕ :=\n  ∑ d ∈ n.divisors, Nat.fib (2 * d - 1)\n\ndef wishpool_target_prop : Prop :=\n  ∀ ε : ℝ, 0 < ε →\n    ∃ N : ℕ, 2 ≤ N ∧ ∀ n : ℕ, N ≤ n →\n      |(oeisA130095Term n : ℝ) / (oeisA130095Term (n - 1) : ℝ) -\n        ((1 + Real.sqrt 5) / 2) ^ 2| < ε\n",
+    "state": "preparing",
+    "target_digest": "67538e83d12fef0b5779f90e29b3e2d60fadfe43167d670d9726b23382be57e7"
+  },
+  "target_id": "proposition"
+}
