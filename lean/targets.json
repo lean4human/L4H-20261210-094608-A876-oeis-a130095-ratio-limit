@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-094608-A876-oeis-a130095-ratio-limit",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $(F_j)_{j\\ge 0}$ be the Fibonacci numbers with $F_0=0$, $F_1=1$, $F_{j+2}=F_{j+1}+F_j$. For each positive integer $n$, define $a(n)=\\sum_{d\\mid n,\\ d>0} F_{2d-1}$. The conjecture is that $a(n)/a(n-1)$ converges to the square of the golden ratio as $n\\to\\infty$. In epsilon form this is\n\n$$\n\\forall \\varepsilon>0\\ \\exists N\\in\\mathbb{N},\\quad N\\ge 2\\ \\land\\ \\forall n\\in\\mathbb{N},\\ n\\ge N\\ \\Longrightarrow\\ \\left|\\frac{a(n)}{a(n-1)}-\\left(\\frac{1+\\sqrt{5}}{2}\\right)^2\\right|<\\varepsilon.\n$$",
+          "title": "OEIS A130095 successive-term ratio conjecture",
+          "value": "The conjecture asks whether summing odd-indexed Fibonacci numbers over the divisors of each index preserves the successive-term ratio limit of the odd-indexed Fibonacci subsequence."
+        },
+        "zh": {
+          "statement": "设 $(F_j)_{j\\ge 0}$ 为斐波那契数列，其中 $F_0=0$、$F_1=1$，且 $F_{j+2}=F_{j+1}+F_j$。对每个正整数 $n$，定义 $a(n)=\\sum_{d\\mid n,\\ d>0} F_{2d-1}$。猜想断言，当 $n\\to\\infty$ 时，$a(n)/a(n-1)$ 收敛到黄金比的平方。用 $\\varepsilon$ 写出即为\n\n$$\n\\forall \\varepsilon>0\\ \\exists N\\in\\mathbb{N},\\quad N\\ge 2\\ \\land\\ \\forall n\\in\\mathbb{N},\\ n\\ge N\\ \\Longrightarrow\\ \\left|\\frac{a(n)}{a(n-1)}-\\left(\\frac{1+\\sqrt{5}}{2}\\right)^2\\right|<\\varepsilon.\n$$",
+          "title": "OEIS A130095 相邻项比值极限猜想",
+          "value": "该猜想考察按每个下标的正约数对奇数下标斐波那契数求和后，所得数列是否仍具有奇数下标子列的相邻项比值极限。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Gary W. Adamson"
+        ],
+        "locator": "OEIS A130095, COMMENTS, “Conjecture: a(n)/a(n-1) tends to phi^2.” FORMULA, first line of Peter Bala’s contribution, “a(n) = sum {d | n} Fibonacci(2*d - 1).” OFFSET, 1,2.",
+        "path": "README.md",
+        "prior_credit": "OEIS credits Gary W. Adamson for the entry and Peter Bala for the divisor-sum formula. The conjecture appears in an unsigned comment. TrureTuring proves the full conjecture in D5.S3.Arith.Divisors.OeisA130095RatioLimit.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "944f7b678e580e2a064db2410412744a36d59c1c",
+        "sha256": "a25ea91939123b44f9defe75e5601345249f37562f04b99669f91d302bce130a"
+      },
+      "state": "preparing",
+      "target_digest": "67538e83d12fef0b5779f90e29b3e2d60fadfe43167d670d9726b23382be57e7"
+    }
+  }
 }
