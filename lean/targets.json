@@ -24,6 +24,30 @@
           "value": "该猜想考察按每个下标的正约数对奇数下标斐波那契数求和后，所得数列是否仍具有奇数下标子列的相邻项比值极限。"
         }
       },
+      "review": {
+        "boundary_cases": "The sequence starts at one and the quotient starts at two. The divisor 1 ensures the preceding term is positive.",
+        "correspondence": {
+          "conclusion": "For all natural n at or above the chosen threshold, the real absolute error from the squared golden ratio is strictly below the tolerance.",
+          "correspondence": "README states the same full limit. Target.lean expands convergence using the same natural indices, divisor set, real quotient and strict epsilon bound.",
+          "definitions": "The positive-index sequence is the sum of Nat.fib (2*d−1) over positive divisors, as stated in Bala’s formula.",
+          "hypotheses": "For each positive real tolerance the target chooses a natural threshold at least two. Those index bounds keep both terms within the sequence domain.",
+          "reviewer": "site-review-RB4CkZsndkJuZxutHS_JgDwGypb3y8U0xYnfsXLU1UI",
+          "scope": "The audited proposition is the single A130095 successive-term ratio conjecture in COMMENTS, with its sequence supplied by OFFSET and FORMULA.",
+          "source_statement": "OEIS A130095 COMMENTS asks whether the ratio a(n)/a(n−1) tends to the square of the golden ratio."
+        },
+        "dependencies": "The frozen target uses Mathlib’s Fibonacci, divisor and real number definitions. The proof is the separate fixed TrureTuring declaration.",
+        "domains": "The divisor sum and the indices n and N are natural. The ratio, its absolute error and ε are real.",
+        "evidence": {
+          "audit_sha256": "6045248fe2b41f06136b0276fcfd8fabca2271d709bafccbc8c5e3da4720d6bb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cedeba8b15f62a0986c4d5523318b4b9eab232881ecc4b3e6027b64131ca1c8a"
+        },
+        "nonvacuity": "Every natural tail starting at N≥2 is unbounded. Both sequence terms are positive on that tail.",
+        "preparer": "site-publication-944f7b678e580e2a064db2410412744a36d59c1c",
+        "reviewer": "site-review-RB4CkZsndkJuZxutHS_JgDwGypb3y8U0xYnfsXLU1UI",
+        "source_sha256": "a25ea91939123b44f9defe75e5601345249f37562f04b99669f91d302bce130a",
+        "target_digest": "67538e83d12fef0b5779f90e29b3e2d60fadfe43167d670d9726b23382be57e7"
+      },
       "source": {
         "authors": [
           "Gary W. Adamson"
@@ -34,7 +58,7 @@
         "revision": "944f7b678e580e2a064db2410412744a36d59c1c",
         "sha256": "a25ea91939123b44f9defe75e5601345249f37562f04b99669f91d302bce130a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "67538e83d12fef0b5779f90e29b3e2d60fadfe43167d670d9726b23382be57e7"
     }
   }
